@@ -1,0 +1,93 @@
+
+# ── BACKEND STRUCTURE ──────────────────────────────────────
+
+mkdir backend
+cd backend
+
+# Create virtual environment
+python -m venv venv
+
+# Activate virtual environment
+.\venv\Scripts\Activate
+
+# Install all required packages
+pip install fastapi uvicorn sqlalchemy pymysql pydantic python-multipart python-jose passlib python-dotenv
+
+# Save dependencies
+pip freeze > requirements.txt
+
+# Create backend app folders
+mkdir app
+mkdir app\modules
+mkdir app\modules\employees
+mkdir app\modules\salary
+mkdir app\modules\attendance
+mkdir app\modules\compliance
+mkdir app\modules\shifts
+mkdir app\modules\lookups
+mkdir app\modules\auth
+mkdir app\core
+mkdir app\utils
+
+# Create all __init__.py files
+New-Item app\__init__.py                          -ItemType File
+New-Item app\main.py                              -ItemType File
+New-Item app\database.py                          -ItemType File
+New-Item app\config.py                            -ItemType File
+New-Item app\dependencies.py                      -ItemType File
+
+New-Item app\modules\__init__.py                  -ItemType File
+
+New-Item app\modules\employees\__init__.py        -ItemType File
+New-Item app\modules\employees\model.py           -ItemType File
+New-Item app\modules\employees\schema.py          -ItemType File
+New-Item app\modules\employees\router.py          -ItemType File
+New-Item app\modules\employees\service.py         -ItemType File
+New-Item app\modules\employees\repository.py      -ItemType File
+
+New-Item app\modules\salary\__init__.py           -ItemType File
+New-Item app\modules\salary\model.py              -ItemType File
+New-Item app\modules\salary\schema.py             -ItemType File
+New-Item app\modules\salary\router.py             -ItemType File
+New-Item app\modules\salary\service.py            -ItemType File
+New-Item app\modules\salary\repository.py         -ItemType File
+
+New-Item app\modules\attendance\__init__.py       -ItemType File
+New-Item app\modules\attendance\model.py          -ItemType File
+New-Item app\modules\attendance\schema.py         -ItemType File
+New-Item app\modules\attendance\router.py         -ItemType File
+New-Item app\modules\attendance\service.py        -ItemType File
+New-Item app\modules\attendance\repository.py     -ItemType File
+
+New-Item app\modules\compliance\__init__.py       -ItemType File
+New-Item app\modules\compliance\model.py          -ItemType File
+New-Item app\modules\compliance\schema.py         -ItemType File
+New-Item app\modules\compliance\router.py         -ItemType File
+New-Item app\modules\compliance\service.py        -ItemType File
+New-Item app\modules\compliance\repository.py     -ItemType File
+
+New-Item app\modules\shifts\__init__.py           -ItemType File
+New-Item app\modules\shifts\model.py              -ItemType File
+New-Item app\modules\shifts\schema.py             -ItemType File
+New-Item app\modules\shifts\router.py             -ItemType File
+New-Item app\modules\shifts\service.py            -ItemType File
+New-Item app\modules\shifts\repository.py         -ItemType File
+
+New-Item app\modules\lookups\__init__.py          -ItemType File
+New-Item app\modules\lookups\model.py             -ItemType File
+New-Item app\modules\lookups\schema.py            -ItemType File
+New-Item app\modules\lookups\router.py            -ItemType File
+New-Item app\modules\lookups\service.py           -ItemType File
+New-Item app\modules\lookups\repository.py        -ItemType File
+
+New-Item app\modules\auth\__init__.py             -ItemType File
+New-Item app\modules\auth\model.py                -ItemType File
+New-Item app\modules\auth\schema.py               -ItemType File
+New-Item app\modules\auth\router.py               -ItemType File
+New-Item app\modules\auth\service.py              -ItemType File
+
+New-Item app\core\__init__.py                     -ItemType File
+New-Item app\core\exceptions.py                   -ItemType File
+New-Item app\core\response.py                     -ItemType File
+New-Item app\core\security.py                     -ItemType File
+New-Item app\core\enums.py

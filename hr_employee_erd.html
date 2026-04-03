@@ -1,0 +1,193 @@
+
+<div id="erd" style="padding:8px 0"></div>
+<style>
+#erd svg { width:100% !important; }
+#erd svg .label { font-family: var(--font-sans) !important; }
+</style>
+<script type="module">
+import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+await document.fonts.ready;
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  fontFamily: '"Anthropic Sans", sans-serif',
+  themeVariables: {
+    darkMode: dark,
+    fontSize: '12px',
+    fontFamily: '"Anthropic Sans", sans-serif',
+    lineColor: dark ? '#9c9a92' : '#73726c',
+    textColor: dark ? '#c2c0b6' : '#3d3d3a',
+    primaryColor: dark ? '#1e3a5f' : '#E6F1FB',
+    primaryTextColor: dark ? '#B5D4F4' : '#0C447C',
+    primaryBorderColor: dark ? '#185FA5' : '#378ADD',
+    secondaryColor: dark ? '#1a3a2a' : '#E1F5EE',
+    tertiaryColor: dark ? '#2a1a3a' : '#EEEDFE',
+  },
+});
+
+const diagram = `erDiagram
+  employees {
+    int employee_id PK
+    varchar employee_code
+    varchar employee_name
+    varchar name_as_per_aadhar
+    varchar gender
+    date dob
+    varchar marital_status
+    varchar blood_group
+    varchar phone_number
+    varchar email_id
+    varchar aadhar_number
+    varchar pan_no
+    varchar address
+    varchar city
+    varchar state
+    varchar pincode
+    varchar photo_url
+    int department_id FK
+    int designation_id FK
+    int location_id FK
+    int level_id FK
+    varchar employee_category
+    date doj
+    varchar doj_month
+    varchar working_status
+    varchar employee_status
+    date last_working_date
+    varchar emergency_contact_name
+    varchar emergency_contact_phone
+    timestamp created_at
+    timestamp updated_at
+  }
+
+  departments {
+    int department_id PK
+    varchar department_name
+    varchar department_code
+  }
+
+  designations {
+    int designation_id PK
+    varchar designation_name
+    varchar designation_code
+  }
+
+  locations {
+    int location_id PK
+    varchar location_name
+    varchar city
+    varchar state
+  }
+
+  levels {
+    int level_id PK
+    varchar level_name
+    varchar level_code
+  }
+
+  employee_salary {
+    int salary_id PK
+    int employee_id FK
+    decimal monthly_ctc
+    decimal basic_salary
+    decimal hra
+    decimal allowances
+    decimal gross_salary
+    decimal tds_amount
+    decimal net_salary
+    decimal pt_amount
+    decimal ot_rate
+    varchar payment_method
+    date effective_from
+    date effective_to
+  }
+
+  employee_bank {
+    int bank_id PK
+    int employee_id FK
+    varchar bank_name
+    varchar account_number
+    varchar ifsc_code
+    varchar account_type
+    boolean is_primary
+  }
+
+  employee_compliance {
+    int compliance_id PK
+    int employee_id FK
+    boolean pf_eligibility
+    varchar pf_no
+    varchar uan_no
+    boolean esic_eligibility
+    varchar esic_no
+    boolean lwf_eligibility
+    decimal lwf_amount
+    varchar pt_state
+  }
+
+  shifts {
+    int shift_id PK
+    varchar shift_name
+    time shift_in_time
+    time shift_out_time
+    decimal duty_hours
+    int break_duration_mins
+    varchar weekly_off_day
+  }
+
+  employee_shifts {
+    int id PK
+    int employee_id FK
+    int shift_id FK
+    date effective_from
+    date effective_to
+  }
+
+  employee_documents {
+    int document_id PK
+    int employee_id FK
+    varchar document_type
+    varchar file_url
+    date uploaded_at
+  }
+
+  employees ||--o{ employee_salary : "has"
+  employees ||--o{ employee_bank : "has"
+  employees ||--o{ employee_compliance : "has"
+  employees ||--o{ employee_shifts : "assigned"
+  employees ||--o{ employee_documents : "stores"
+  employees }o--|| departments : "belongs to"
+  employees }o--|| designations : "holds"
+  employees }o--|| locations : "works at"
+  employees }o--|| levels : "graded as"
+  shifts ||--o{ employee_shifts : "used in"
+`;
+
+const { svg } = await mermaid.render('erd-diagram', diagram);
+document.getElementById('erd').innerHTML = svg;
+
+document.querySelectorAll('#erd svg .node').forEach(node => {
+  const firstPath = node.querySelector('path[d]');
+  if (!firstPath) return;
+  const d = firstPath.getAttribute('d');
+  const nums = d.match(/-?[\d.]+/g)?.map(Number);
+  if (!nums || nums.length < 8) return;
+  const xs = [nums[0], nums[2], nums[4], nums[6]];
+  const ys = [nums[1], nums[3], nums[5], nums[7]];
+  const x = Math.min(...xs), y = Math.min(...ys);
+  const w = Math.max(...xs) - x, h = Math.max(...ys) - y;
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('x', x); rect.setAttribute('y', y);
+  rect.setAttribute('width', w); rect.setAttribute('height', h);
+  rect.setAttribute('rx', '8');
+  for (const a of ['fill', 'stroke', 'stroke-width', 'class', 'style']) {
+    if (firstPath.hasAttribute(a)) rect.setAttribute(a, firstPath.getAttribute(a));
+  }
+  firstPath.replaceWith(rect);
+});
+
+document.querySelectorAll('#erd svg .row-rect-odd path, #erd svg .row-rect-even path').forEach(p => {
+  p.setAttribute('stroke', 'none');
+});
+</script>
